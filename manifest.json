@@ -1,0 +1,84 @@
+{
+  "name": "voltra",
+  "version": "0.0.2",
+  "description": "AI skill for safely operating a VOLTRA device through the local Voltra CLI.",
+  "requires": {
+    "cli": {
+      "package": "@beyondpower/voltra-cli",
+      "command": "voltra",
+      "version": ">=0.0.2"
+    },
+    "node": ">=24"
+  },
+  "install": {
+    "setupCommand": "npx @beyondpower/voltra-cli setup",
+    "skillsCommand": "npx skills add tszones/just-my-skills -g"
+  },
+  "commands": [
+    {
+      "name": "doctor",
+      "command": "voltra doctor",
+      "description": "Check local runtime, Bluetooth, permissions, and platform diagnostics."
+    },
+    {
+      "name": "setup",
+      "command": "voltra setup",
+      "description": "Install/link Voltra Skills and verify the local environment."
+    },
+    {
+      "name": "scan",
+      "command": "voltra scan",
+      "description": "Find nearby VOLTRA devices."
+    },
+    {
+      "name": "list-known",
+      "command": "voltra list-known",
+      "description": "List saved VOLTRA devices."
+    },
+    {
+      "name": "connect",
+      "command": "voltra connect <device-id>",
+      "description": "Connect to a specific VOLTRA device id."
+    },
+    {
+      "name": "reconnect",
+      "command": "voltra reconnect",
+      "description": "Reconnect to the last saved VOLTRA device."
+    },
+    {
+      "name": "disconnect",
+      "command": "voltra disconnect",
+      "description": "Disconnect the active VOLTRA session."
+    },
+    {
+      "name": "status",
+      "command": "voltra status",
+      "description": "Read current VOLTRA connection and setting state."
+    },
+    {
+      "name": "set-mode",
+      "command": "voltra set-mode <mode>",
+      "description": "Set training mode. Safety-sensitive."
+    },
+    {
+      "name": "set-weight",
+      "command": "voltra set-weight <lbs>",
+      "description": "Set base weight in pounds. Safety-sensitive."
+    },
+    {
+      "name": "load",
+      "command": "voltra load",
+      "description": "Apply/load force. Safety-sensitive."
+    },
+    {
+      "name": "unload",
+      "command": "voltra unload",
+      "description": "Remove/unload force."
+    }
+  ],
+  "safety": {
+    "confirmationRequired": ["voltra set-mode <mode>", "voltra set-weight <lbs>", "voltra load"],
+    "neverBypassCli": true,
+    "preferUnloadBeforeDisconnect": true
+  }
+}
